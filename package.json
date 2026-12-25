@@ -1,0 +1,1 @@
+{ "name": "email-signature-generator", "version": "1.0.0", "description": "Bilingual HTML email signature builder", "license": "MIT", "author": "Faijas Thacharakkal", "private": true, "main": "sig.js", "scripts": { "test": "node --test" } }
