@@ -21,16 +21,23 @@
   <main class="layout">
     <section class="card">
       <div class="row"><label class="field"><span>Name</span><input id="name" value="Your Name"></label><label class="field"><span>Name in Arabic (optional)</span><input id="nameAr" dir="rtl"></label></div>
-      <div class="row"><label class="field"><span>Job title</span><input id="title" value="Sales Manager"></label><label class="field"><span>Company</span><input id="company" value="Your Company LLC"></label></div>
+      <div class="row"><label class="field"><span>Job title</span><input id="title" value="Sales Manager"></label><label class="field"><span>Job title in Arabic (optional)</span><input id="titleAr" dir="rtl"></label></div>
+      <label class="field"><span>Company</span><input id="company" value="Your Company LLC"></label>
       <div class="row"><label class="field"><span>Phone</span><input id="phone" placeholder="+968 …"></label><label class="field"><span>WhatsApp</span><input id="whatsapp" placeholder="+968 …"></label></div>
       <div class="row"><label class="field"><span>Email</span><input id="email" type="email"></label><label class="field"><span>Website</span><input id="website" placeholder="example.com"></label></div>
       <label class="field"><span>Address</span><input id="address" placeholder="Sohar, Oman"></label>
       <label class="field"><span>Logo image address (https only, hosted somewhere public)</span><input id="logo" placeholder="https://…/logo.png"></label>
+      <details class="more"><summary>Social links, button and disclaimer</summary>
+        <div class="row"><label class="field"><span>LinkedIn</span><input id="linkedin" placeholder="linkedin.com/in/you"></label><label class="field"><span>Instagram</span><input id="instagram" placeholder="instagram.com/you"></label></div>
+        <div class="row"><label class="field"><span>X (Twitter)</span><input id="x" placeholder="x.com/you"></label><label class="field"><span>Facebook</span><input id="facebook" placeholder="facebook.com/you"></label></div>
+        <div class="row"><label class="field"><span>Button text</span><input id="ctaText" placeholder="Book a meeting"></label><label class="field"><span>Button link</span><input id="ctaUrl" placeholder="https://…"></label></div>
+        <label class="field"><span>Disclaimer (small print)</span><textarea id="disclaimer" rows="2" placeholder="This email and any files are confidential…"></textarea></label>
+      </details>
       <div class="row"><label class="field"><span>Colour</span><input id="color" type="color" value="#1E9FE6"></label><label class="field"><span>Layout</span><select id="template"><option value="classic">Logo on the left</option><option value="bar">Top bar</option><option value="compact">Text only</option></select></label></div>
     </section>
     <section>
       <div class="card"><h2>Preview</h2><div class="preview" id="preview"></div>
-        <div class="actions"><button type="button" id="copyRich">Copy signature</button><button type="button" id="copyHtml">Copy HTML</button><button type="button" id="copyText">Copy plain text</button></div>
+        <div class="actions"><button type="button" id="copyRich">Copy signature</button><button type="button" id="copyHtml">Copy HTML</button><button type="button" id="copyText">Copy plain text</button><button type="button" id="dlOutlook">Download .htm for Outlook</button></div>
         <p class="muted" id="msg" role="status"></p>
       </div>
       <div class="card how"><h2>Add it to your email</h2><ol>
@@ -39,6 +46,12 @@
         <li><b>Outlook (Windows):</b> File → Options → Mail → Signatures → New → paste.</li>
         <li><b>iPhone Mail:</b> plain text works best: Settings → Mail → Signature.</li></ol>
         <label class="field"><span>HTML source</span><textarea id="src" readonly></textarea></label>
+      </div>
+      <div class="card"><h2>Signatures for the whole team</h2>
+        <p class="muted">One person per line: <code>name, title, phone, email, WhatsApp</code>. Company, logo, colour, layout and links come from the form above.</p>
+        <label class="field"><span>Team list</span><textarea id="team" rows="4" placeholder="Ali Hassan, Sales, +968 9000 0000, ali@example.com"></textarea></label>
+        <div class="actions"><button type="button" id="dlTeam">Download team signatures page</button></div>
+        <p class="muted" id="teamMsg" role="status"></p>
       </div>
     </section>
   </main>

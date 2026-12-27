@@ -33,3 +33,28 @@ test('build has no unescaped input and includes fields', () => {
 test('plain text version', () => {
   assert.equal(S.plain({ name: 'A', title: 'CEO', company: 'B', email: 'a@b.co' }), 'A\nCEO · B\nE a@b.co');
 });
+
+test('social links, call to action and disclaimer', () => {
+  const html = S.build({ name: 'A', linkedin: 'linkedin.com/in/a', instagram: 'javascript:alert(1)', ctaText: 'Book a call', ctaUrl: 'cal.com/a', disclaimer: 'Private <note>', titleAr: 'مدير' });
+  assert.ok(html.includes('href="https://linkedin.com/in/a"'));
+  assert.ok(!html.includes('Instagram'));
+  assert.ok(html.includes('Book a call') && html.includes('href="https://cal.com/a"'));
+  assert.ok(html.includes('Private &lt;note&gt;'));
+  assert.ok(html.includes('مدير'));
+  assert.ok(!S.build({ name: 'A', ctaText: 'Go' }).includes('Go</a>'));
+});
+
+test('team CSV and team page', () => {
+  const team = S.parseTeam('Name,Title,Phone,Email\n"Ali, Jr",Sales,+968 1,ali@x.om\n\nSara,Support');
+  assert.equal(team.length, 2);
+  assert.equal(team[0].name, 'Ali, Jr');
+  assert.equal(team[1].title, 'Support');
+  const page = S.teamPage({ company: 'X', color: '#123456' }, team);
+  assert.ok(page.startsWith('<!doctype html>'));
+  assert.equal((page.match(/<section>/g) || []).length, 2);
+  assert.ok(page.includes('mailto:ali@x.om'));
+});
+
+test('outlook file wraps the signature', () => {
+  assert.ok(S.outlookFile({ name: 'A' }).includes('<body><table'));
+});
